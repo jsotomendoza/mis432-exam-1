@@ -337,13 +337,19 @@
       <img src="goodreads_stress_test.png.png" ...>
 
       <p>
-        This is precisely why real analysts run A/B tests before committing to a
-        recommendation: a test that splits live users across two variants reveals
-        how people <em>actually</em> behave under real conditions, not just how the
-        model predicts they will. If the winning variant in a live A/B test matches
-        the model's forecast, confidence in the recommendation rises sharply; if it
-        contradicts the forecast, the stress test just saved the team from a costly
-        mistake.
+        The baseline recommendation — ship Artwork B — is robust under most conditions, 
+        but it is not unbreakable. The most sensitive assumption is Artwork B's true 
+        click probability: the recommendation holds as long as that rate stays above 0.20, 
+        but flips the moment it drops to 0.19. The traffic split assumption is the most 
+        stable finding — no matter how unevenly users are routed between the two covers, 
+        Artwork B wins every time, meaning a routing bug wouldn't change the conclusion. 
+        Sample size carries moderate risk: at 3,000 users the result is statistically reliable, 
+        but estimates become noisy below 500 users. The sensitivity grid confirms that as 
+        long as Artwork B's true click rate exceeds Artwork A's by more than ~3 percentage points, 
+        the recommendation stands. 
+        Bottom line: ship Artwork B, but treat the click-probability estimate as 
+        the fragile assumption — a one-week soft launch with live CTR monitoring is 
+        the right next step before full rollout.
       </p>
     </section>
 
